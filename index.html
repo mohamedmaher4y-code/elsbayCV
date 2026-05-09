@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Maher | QC Engineer & Inspection Specialist</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;600&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --steel: #0a0e14;
+      --iron: #111820;
+      --plate: #1a2535;
+      --weld: #e8830a;
+      --spark: #f5b944;
+      --arc: #00c2ff;
+      --ghost: rgba(232, 131, 10, 0.08);
+      --border: rgba(232, 131, 10, 0.22);
+      --text: #c8d4e0;
+      --muted: #5a7088;
+      --white: #eef4fa;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--steel);
+      color: var(--text);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: .5;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 48px;
+      background: rgba(10, 14, 20, .82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 3px;
+      color: var(--weld);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--weld);
+    }
+
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 48px 80px;
+      overflow: hidden;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--weld) 40%, transparent);
+      opacity: .4;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--weld);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 40px;
+      height: 1px;
+      background: var(--weld);
+    }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(72px, 12vw, 160px);
+      line-height: .9;
+      letter-spacing: 2px;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .hero-name span {
+      color: var(--weld);
+    }
+
+    .hero-title {
+      font-family: 'Crimson Pro', serif;
+      font-size: clamp(18px, 2.5vw, 28px);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--arc);
+      margin-bottom: 36px;
+      letter-spacing: 1px;
+    }
+
+    .hero-bio {
+      max-width: 620px;
+      font-family: 'Crimson Pro', serif;
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 40px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+
+    .tag {
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: var(--ghost);
+      transition: all .2s;
+    }
+
+    .tag:hover {
+      border-color: var(--weld);
+      color: var(--weld);
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 14px 36px;
+      background: var(--weld);
+      color: var(--steel);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+
+    .hero-cta:hover {
+      background: var(--spark);
+      transform: translateY(-2px);
+    }
+
+    .hero-bg-text {
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%) rotate(90deg) translateX(50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 200px;
+      letter-spacing: 20px;
+      color: rgba(232, 131, 10, 0.04);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .section-inner {
+      padding: 100px 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--weld);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      max-width: 60px;
+      height: 1px;
+      background: var(--weld);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(42px, 6vw, 72px);
+      color: var(--white);
+      margin-bottom: 60px;
+      line-height: 1;
+    }
+
+    #about {
+      background: var(--iron);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .about-text {
+      font-family: 'Crimson Pro', serif;
+      font-size: 18px;
+      line-height: 1.9;
+      font-weight: 300;
+      color: var(--text);
+    }
+
+    .about-text p+p {
+      margin-top: 18px;
+    }
+
+    .about-text strong {
+      color: var(--spark);
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .about-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      color: var(--weld);
+      letter-spacing: 1px;
+    }
+
+    .stat-sub {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    #skills {
+      background: var(--steel);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .skill-card {
+      background: var(--plate);
+      padding: 32px 28px;
+      border: 1px solid transparent;
+      transition: border-color .2s, background .2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--weld);
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--border);
+      background: var(--iron);
+    }
+
+    .skill-card:hover::before {
+      opacity: 1;
+    }
+
+    .skill-card-title {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--arc);
+      margin-bottom: 20px;
+    }
+
+    .skill-list {
+      list-style: none;
+    }
+
+    .skill-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-size: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .skill-list li::before {
+      content: '▸';
+      color: var(--weld);
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+
+    #projects {
+      background: var(--iron);
+    }
+
+    .project-card {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 0;
+      margin-bottom: 2px;
+      background: var(--plate);
+      border: 1px solid transparent;
+      transition: border-color .25s;
+      overflow: hidden;
+    }
+
+    .project-card:hover {
+      border-color: var(--border);
+    }
+
+    .project-card:hover .project-accent {
+      background: var(--weld);
+    }
+
+    .project-accent {
+      background: var(--plate);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 24px 0;
+      transition: background .25s;
+      border-right: 1px solid var(--border);
+    }
+
+    .project-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      color: var(--steel);
+      writing-mode: vertical-rl;
+      letter-spacing: 2px;
+    }
+
+    .project-body {
+      padding: 36px 40px;
+    }
+
+    .project-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      background: var(--ghost);
+      border: 1px solid var(--border);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--weld);
+      margin-bottom: 14px;
+    }
+
+    .project-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      color: var(--white);
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .star-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      margin-bottom: 24px;
+    }
+
+    .star-item {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 16px 14px;
+    }
+
+    .star-label {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--arc);
+      margin-bottom: 8px;
+    }
+
+    .star-text {
+      font-family: 'Crimson Pro', serif;
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .project-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tool-badge {
+      padding: 4px 10px;
+      background: var(--ghost);
+      border: 1px solid var(--border);
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .enhance-box {
+      background: rgba(0, 194, 255, 0.05);
+      border: 1px solid rgba(0, 194, 255, 0.2);
+      padding: 16px 20px;
+      margin-top: 20px;
+    }
+
+    .enhance-label {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--arc);
+      margin-bottom: 8px;
+    }
+
+    .enhance-text {
+      font-family: 'Crimson Pro', serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(0, 194, 255, .8);
+      line-height: 1.6;
+    }
+
+    #timeline {
+      background: var(--steel);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--weld), transparent);
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 48px;
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -38px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      background: var(--steel);
+      border: 2px solid var(--weld);
+      transform: rotate(45deg);
+    }
+
+    .tl-item:hover .tl-dot {
+      background: var(--weld);
+    }
+
+    .tl-date {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--weld);
+      margin-bottom: 6px;
+    }
+
+    .tl-role {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      color: var(--white);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .tl-org {
+      font-size: 12px;
+      color: var(--arc);
+      margin-bottom: 12px;
+    }
+
+    .tl-desc {
+      font-family: 'Crimson Pro', serif;
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.7;
+      max-width: 680px;
+    }
+
+    .tl-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tl-hl {
+      padding: 4px 10px;
+      background: var(--ghost);
+      border: 1px solid var(--border);
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    #contact {
+      background: var(--iron);
+      text-align: center;
+    }
+
+    .contact-inner {
+      padding: 100px 48px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .contact-headline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 8vw, 96px);
+      color: var(--white);
+      line-height: .9;
+      margin-bottom: 24px;
+    }
+
+    .contact-headline span {
+      color: var(--weld);
+    }
+
+    .contact-sub {
+      font-family: 'Crimson Pro', serif;
+      font-size: 20px;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text);
+      margin-bottom: 48px;
+      line-height: 1.6;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: all .2s;
+      background: var(--ghost);
+    }
+
+    .contact-link:hover {
+      border-color: var(--weld);
+      color: var(--weld);
+      background: rgba(232, 131, 10, .12);
+    }
+
+    .contact-link svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .contact-email {
+      font-family: 'Crimson Pro', serif;
+      font-size: 18px;
+      color: var(--arc);
+      letter-spacing: 1px;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(0, 194, 255, .3);
+      padding-bottom: 2px;
+      transition: border-color .2s;
+    }
+
+    .contact-email:hover {
+      border-color: var(--arc);
+    }
+
+    footer {
+      background: var(--steel);
+      border-top: 1px solid var(--border);
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-copy {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+
+    .footer-badge {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--weld);
+      box-shadow: 0 0 8px var(--weld);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: .3;
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 16px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      #hero,
+      .section-inner,
+      .contact-inner,
+      footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .star-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .project-card {
+        grid-template-columns: 1fr;
+      }
+
+      .project-accent {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-logo">A.MAHER</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#timeline">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-bg-text">INSPECT · PROTECT · CERTIFY</div>
+    <div class="hero-eyebrow">QC Engineer · NDT Specialist · Corrosion Expert</div>
+    <h1 class="hero-name">ALI<br /><span>MAHER</span></h1>
+    <p class="hero-title">Ensuring Integrity. Engineering Trust.</p>
+    <p class="hero-bio">
+      A detail-driven Quality Control Engineer with certified expertise across all five major NDT methods,
+      ASME compliance, and corrosion engineering — dedicated to protecting industrial assets and upholding
+      the highest standards of structural safety in oil, gas, and heavy industry.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">ASME Sec. II, V & VIII</span>
+      <span class="tag">5× NDT Certified</span>
+      <span class="tag">AMPP Corrosion Diploma</span>
+      <span class="tag">AWS Standards</span>
+      <span class="tag">Cathodic Protection</span>
+      <span class="tag">OSHA Safety Trained</span>
+    </div>
+    <a href="#contact" class="hero-cta">Open to Opportunities →</a>
+  </section>
+
+  <section id="about">
+    <div class="section-inner">
+      <div class="section-label">Who I Am</div>
+      <h2 class="section-title">ABOUT ME</h2>
+      <div class="about-grid reveal">
+        <div class="about-text">
+          <p>I am a Petroleum and Mining Engineering graduate from Al-Azhar University, where I developed
+            a rigorous foundation in <strong>metallurgy, materials science, and industrial inspection</strong>.
+            My academic path was forged alongside real-world exposure at Egypt's leading steel and petroleum facilities.
+          </p>
+          <p>Today I work as a <strong>QC Engineer at Khalda Petroleum Company</strong>, where I apply
+            all five NDT methods daily — from visual and dye penetrant testing on pressure vessels to
+            radiographic examination of critical welds — ensuring every component meets ASME and AWS standards.</p>
+          <p>I hold an <strong>AMPP Corrosion Diploma</strong> and bring hands-on expertise in cathodic
+            protection, industrial coatings, and inspection reporting. My goal is to protect assets,
+            prevent failures before they happen, and continuously raise the bar for quality in the field.</p>
+          <p>Beyond technical skills, I communicate fluently in <strong>English and Arabic</strong> and
+            bring leadership and analytical thinking honed through field internships across Egypt's
+            oil, gas, steel, and aluminum industries.</p>
+        </div>
+        <div class="about-stats">
+          <div class="stat-row">
+            <div>
+              <div class="stat-label">NDT Methods Certified</div>
+              <div class="stat-sub">VT · MT · PT · UT · RT</div>
+            </div>
+            <div class="stat-value">5×</div>
+          </div>
+          <div class="stat-row">
+            <div>
+              <div class="stat-label">Field Internships</div>
+              <div class="stat-sub">Oil, Gas, Steel & Aluminum</div>
+            </div>
+            <div class="stat-value">6+</div>
+          </div>
+          <div class="stat-row">
+            <div>
+              <div class="stat-label">Degree GPA</div>
+              <div class="stat-sub">Al-Azhar University</div>
+            </div>
+            <div class="stat-value">VG</div>
+          </div>
+          <div class="stat-row">
+            <div>
+              <div class="stat-label">Corrosion Diploma</div>
+              <div class="stat-sub">AMPP Accredited</div>
+            </div>
+            <div class="stat-value">✓</div>
+          </div>
+          <div class="stat-row">
+            <div>
+              <div class="stat-label">Industry Experience</div>
+              <div class="stat-sub">Khalda Petroleum (active)</div>
+            </div>
+            <div class="stat-value">1Y+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-inner">
+      <div class="section-label">Competencies</div>
+      <h2 class="section-title">SKILL MATRIX</h2>
+      <div class="skills-grid reveal">
+        <div class="skill-card">
+          <div class="skill-card-title">⬡ NDT Methods</div>
+          <ul class="skill-list">
+            <li>Visual Testing (VT)</li>
+            <li>Magnetic Particle Testing (MT)</li>
+            <li>Dye Penetrant Testing (PT)</li>
+            <li>Ultrasonic Testing (UT)</li>
+            <li>Radiographic Testing (RT)</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">⬡ Codes & Standards</div>
+          <ul class="skill-list">
+            <li>ASME Section II, V & VIII</li>
+            <li>AWS Welding Standards</li>
+            <li>AMPP Corrosion Standards</li>
+            <li>OSHA Safety Protocols</li>
+            <li>API Inspection Practices</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">⬡ Corrosion Engineering</div>
+          <ul class="skill-list">
+            <li>Cathodic Protection</li>
+            <li>Industrial Coatings & Linings</li>
+            <li>Corrosion Mechanisms</li>
+            <li>Corrosion Monitoring</li>
+            <li>Coating Inspection</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">⬡ Equipment & Assets</div>
+          <ul class="skill-list">
+            <li>Pressure Vessels (ASME VIII)</li>
+            <li>Heat Exchangers & Heaters</li>
+            <li>Storage Tanks</li>
+            <li>Pipelines & Pipework</li>
+            <li>Structural Welds</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">⬡ Metallurgy & Materials</div>
+          <ul class="skill-list">
+            <li>Steel Metallurgy (EZZ Steel)</li>
+            <li>Aluminum Smelting (EGYPTALUM)</li>
+            <li>XRF Material Analysis</li>
+            <li>Slag / Waste Characterization</li>
+            <li>Green Steel & H₂ Processes</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">⬡ Professional Skills</div>
+          <ul class="skill-list">
+            <li>Inspection Report Writing</li>
+            <li>Team Leadership</li>
+            <li>Cross-functional Coordination</li>
+            <li>Scientific Research (AI-assisted)</li>
+            <li>Microsoft Office (ICDL)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-inner">
+      <div class="section-label">Portfolio</div>
+      <h2 class="section-title">KEY PROJECTS</h2>
+
+      <!-- PROJECT 01 -->
+      <div class="project-card reveal">
+        <div class="project-accent">
+          <div class="project-num">01</div>
+        </div>
+        <div class="project-body">
+          <div class="project-tag">Metallurgy · Sustainability</div>
+          <div class="project-title">SUSTAINABLE CEMENT BRICKS FROM STEEL SLAG</div>
+          <div class="star-grid">
+            <div class="star-item">
+              <div class="star-label">📍 Situation</div>
+              <div class="star-text">Steel production at EZZ Steel generates large volumes of slag waste posing
+                environmental disposal challenges.</div>
+            </div>
+            <div class="star-item">
+              <div class="star-label">🎯 Task</div>
+              <div class="star-text">Develop a viable construction material by repurposing slag, achieving strength
+                comparable to conventional cement bricks.</div>
+            </div>
+            <div class="star-item">
+              <div class="star-label">⚙️ Action</div>
+              <div class="star-text">Designed and tested multiple mix ratios, applied XRF elemental analysis, and
+                optimized binder-to-slag proportions under faculty supervision.</div>
+            </div>
+            <div class="star-item">
+              <div class="star-label">✅ Result</div>
+              <div class="star-text">Achieved <strong style="color:var(--spark)">20.34 MPa compressive strength</strong>
+                — 16.4% above baseline — with a Very Good project grade.</div>
+            </div>
+          </div>
+          <div class="project-tools">
+            <span class="tool-badge">XRF Analysis</span>
+            <span class="tool-badge">Steel Slag</span>
+            <span class="tool-badge">Mix Design</span>
+            <span class="tool-badge">Compressive Testing</span>
+            <span class="tool-badge">EZZ Steel Lab</span>
+          </div>
+          <div class="enhance-box">
+            <div class="enhance-label">💡 Portfolio Enhancement Tip</div>
+            <div class="enhance-text">Add a comparative data chart showing your mix ratios vs. compressive strength
+              outcomes. Include the XRF spectrum data visual. If possible, calculate the CO₂ offset vs. traditional
+              cement.</div>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-accent">
+          <div class="project-num">02</div>
+        </div>
+        <div class="project-body">
+          <div class="project-tag">Corrosion Engineering · Offshore</div>
+          <div class="project-title">CATHODIC PROTECTION & FIELD INSPECTION — SHUKHEIR OFFSHORE</div>
+          <div class="star-grid">
+            <div class="star-item">
+              <div class="star-label">📍 Situation</div>
+              <div class="star-text">Offshore steel infrastructure at Shukheir Oil Company faces aggressive marine
+                corrosion, demanding robust protection systems.</div>
+            </div>
+            <div class="star-item">
+              <div class="star-label">🎯 Task</div>
+              <div class="star-text">Participate in field inspection of cathodic protection systems, coating integrity,
+                and asset condition monitoring.</div>
+            </div>
+            <div class="star-item">
+              <div class="star-label">⚙️ Action</div>
+              <div class="star-text">Executed hands-on assessments of CP systems, coating adhesion checks, and corrosion
+                mapping under operational conditions aboard the platform.</div>
+            </div>
+            <div class="star-item">
+              <div class="star-label">✅ Result</div>
+              <div class="star-text">Gained certified practical knowledge of offshore corrosion management; reinforced
+                AMPP Diploma fundamentals in a live marine environment.</div>
+            </div>
+          </div>
+          <div class="project-tools">
+            <span class="tool-badge">Cathodic Protection</span>
+            <span class="tool-badge">Coating Inspection</span>
+            <span class="tool-badge">Offshore Environment</span>
+            <span class="tool-badge">AMPP Methods</span>
+          </div>
+          <div class="enhance-box">
+            <div class="enhance-label">💡 Portfolio Enhancement Tip</div>
+            <div class="enhance-text">Document the CP system type used (sacrificial anode vs. impressed current), the
+              reference electrode used for potential measurements, and any readings taken.</div>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-accent">
+          <div class="project-num">03</div>
+        </div>
+        <div class="project-body">
+          <div class="project-tag">Mine Engineering · Geospatial</div>
+          <div class="project-title">TOPOGRAPHIC & MINE SURVEY — QUSAYR</div>
+          <div class="star-grid">
+            <div class="star-item">
+              <div class="star-label">📍 Situation</div>
+              <div class="star-text">A mining site in Qusayr required accurate topographic mapping under challenging
+                desert field conditions to support operational planning.</div>
+            </div>
+            <div class="star-item">
+              <div class="star-label">🎯 Task</div>
+              <div class="star-text">Lead a team survey using Total Station and GPS to establish control networks and
+                produce detailed site maps.</div>
+            </div>
+            <div class="star-item">
+              <div class="star-label">⚙️ Action</div>
+              <div class="star-text">Established triangulation control networks, collected topographic data, applied
+                basic GIS processing, and coordinated team operations in the field.</div>
+            </div>
+            <div class="star-item">
+              <div class="star-label">✅ Result</div>
+              <div class="star-text">Produced detailed topographic and mine survey maps; received a Very Good
+                assessment, demonstrating technical competence and field leadership.</div>
+            </div>
+          </div>
+          <div class="project-tools">
+            <span class="tool-badge">Total Station</span>
+            <span class="tool-badge">GPS Survey</span>
+            <span class="tool-badge">GIS Mapping</span>
+            <span class="tool-badge">Triangulation Networks</span>
+            <span class="tool-badge">Field Leadership</span>
+          </div>
+          <div class="enhance-box">
+            <div class="enhance-label">💡 Portfolio Enhancement Tip</div>
+            <div class="enhance-text">Include a sanitised screenshot or sketch of one of your produced maps, or a photo
+              of you operating the Total Station in the field. Add the coordinate system used (UTM zone, WGS84).</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- TIMELINE -->
+  <section id="timeline">
+    <div class="section-inner">
+      <div class="section-label">Journey</div>
+      <h2 class="section-title">EXPERIENCE TIMELINE</h2>
+      <div class="timeline">
+
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-date">July 2025 – Present</div>
+          <div class="tl-role">QC ENGINEER</div>
+          <div class="tl-org">Khalda Petroleum Company · Abu El Gharadiq Site, Egypt</div>
+          <div class="tl-desc">Performing all five NDT methods (VT, MT, PT, UT, RT) on pressure vessels, heaters, and
+            storage tanks. Ensuring full ASME and AWS compliance, preparing detailed inspection reports, and
+            coordinating with welding and production teams to resolve non-conformances in the field.</div>
+          <div class="tl-highlights">
+            <span class="tl-hl">NDT · All 5 Methods</span>
+            <span class="tl-hl">ASME II, V, VIII</span>
+            <span class="tl-hl">AWS</span>
+            <span class="tl-hl">Report Writing</span>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Aug 2024</div>
+          <div class="tl-role">STEEL PRODUCTION & QC INTERNSHIP</div>
+          <div class="tl-org">EZZ Steel · Egypt</div>
+          <div class="tl-desc">Gained hands-on exposure to furnace operations, continuous casting, rolling mill
+            processes, and scrap classification. Applied quality control checks at key production stages.</div>
+          <div class="tl-highlights">
+            <span class="tl-hl">Furnace Operations</span>
+            <span class="tl-hl">Continuous Casting</span>
+            <span class="tl-hl">Rolling Mill</span>
+            <span class="tl-hl">QC Checks</span>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Aug 2024</div>
+          <div class="tl-role">OFFSHORE CORROSION INSPECTION</div>
+          <div class="tl-org">Shukheir Offshore Oil Company · Red Sea, Egypt</div>
+          <div class="tl-desc">Hands-on field training on cathodic protection systems, industrial coatings, and offshore
+            asset inspection in an active marine production environment.</div>
+          <div class="tl-highlights">
+            <span class="tl-hl">Cathodic Protection</span>
+            <span class="tl-hl">Offshore Inspection</span>
+            <span class="tl-hl">Coating Assessment</span>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Jul 2024</div>
+          <div class="tl-role">CORROSION PROTECTION INTERNSHIP</div>
+          <div class="tl-org">Suez Oil Company · Egypt</div>
+          <div class="tl-desc">Training covering corrosion treatment methodologies, operational excellence practices,
+            and production oversight in oil and gas facilities.</div>
+          <div class="tl-highlights">
+            <span class="tl-hl">Corrosion Treatment</span>
+            <span class="tl-hl">Operational Excellence</span>
+            <span class="tl-hl">Production Oversight</span>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Aug 2023</div>
+          <div class="tl-role">ALUMINUM SMELTING & SHAPING INTERNSHIP</div>
+          <div class="tl-org">EGYPTALUM · Egypt</div>
+          <div class="tl-desc">Practical training in aluminum smelting, rolling, and forming processes. Developed
+            understanding of industrial safety protocols in high-temperature environments.</div>
+          <div class="tl-highlights">
+            <span class="tl-hl">Smelting</span>
+            <span class="tl-hl">Rolling Process</span>
+            <span class="tl-hl">Industrial Safety</span>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Mar 2025</div>
+          <div class="tl-role">AMPP CORROSION DIPLOMA</div>
+          <div class="tl-org">AMPP Accredited · International Standard</div>
+          <div class="tl-desc">Completed accredited programme covering corrosion mechanisms, protection methods,
+            coatings, cathodic protection, and inspection techniques in compliance with international AMPP standards.
+          </div>
+          <div class="tl-highlights">
+            <span class="tl-hl">AMPP Standard</span>
+            <span class="tl-hl">Corrosion Science</span>
+            <span class="tl-hl">CP Systems</span>
+            <span class="tl-hl">Coatings</span>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-date">2020 – 2025</div>
+          <div class="tl-role">B.SC. PETROLEUM & MINING ENGINEERING</div>
+          <div class="tl-org">Al-Azhar University · Faculty of Engineering, Qena</div>
+          <div class="tl-desc">Five-year engineering programme with specialisation in welding technology, metallurgy,
+            and mining operations. Graduated with a Very Good cumulative grade and Very Good in the graduation project.
+          </div>
+          <div class="tl-highlights">
+            <span class="tl-hl">Very Good (Cumulative)</span>
+            <span class="tl-hl">Metallurgy</span>
+            <span class="tl-hl">Mining Engineering</span>
+            <span class="tl-hl">Welding Technology</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="section-label" style="justify-content:center">Let's Connect</div>
+      <h2 class="contact-headline">READY TO<br /><span>INSPECT,</span><br />PROTECT &<br />DELIVER.</h2>
+      <p class="contact-sub">
+        Whether you're looking for a rigorous QC Engineer, a corrosion specialist,
+        or an inspection professional who brings both field credibility and certified
+        expertise — let's talk.
+      </p>
+
+      Send an Email
+      </a>
+      <a href="tel:+201023381647" class="contact-link">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+        </svg>
+        +20 102 338 1647
+      </a>
+    </div>
+    <a href="mailto:alimaher16470@gmail.com" class="contact-email">alimaher16470@gmail.com</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-copy">© 2025 Ali Maher Abu-Almaati · QC Engineer</div>
+    <div class="footer-badge">Available for opportunities</div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+
+</html>
